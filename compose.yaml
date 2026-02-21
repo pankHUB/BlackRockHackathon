@@ -1,0 +1,19 @@
+services:
+  api:
+    # Build the image using the Dockerfile in the current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blk-hacking-ind-{name-lastname}
+    container_name: blk-hacking-api
+    ports:
+      - "5477:5477"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5477/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
